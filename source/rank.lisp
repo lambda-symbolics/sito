@@ -6,7 +6,8 @@
 (defun terms (query)
   "Return QUERY's words, the parts whitespace separates."
   (loop with start = 0
-        for end = (position-if (lambda (character) (find character '(#\Space #\Tab #\Newline)))
+        with whitespace = '(#\Space #\Tab #\Newline #\Return #\Linefeed #\Page)
+        for end = (position-if (lambda (character) (find character whitespace))
                                query :start start)
         when (< start (or end (length query)))
           collect (subseq query start end)
