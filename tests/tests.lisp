@@ -65,11 +65,25 @@
   (test-assert (equal (rank "a" '("ba" "ca")) '("ba" "ca")) "equal scores keep their order")
   nil)
 
+(defun tests--limits ()
+  "Compare bounded selection with the stable full ranking, including boundary ties."
+  (let ((items '((1 "ba" "baz") (2 "ca" "baz") (3 "aa" nil) (4 nil "other")
+                 (5 "a" "baz") (6 "ba" "baz") (7 "a" "baz") (8 "a" "za"))))
+    (dolist (query '("" "a" "a baz" "missing"))
+      (let ((all (rank query items :key #'rest)))
+        (loop for limit from 0 to (1+ (length items))
+              do (test-assert (equal (rank query items :key #'rest :limit limit)
+                                     (subseq all 0 (min limit (length all))))
+                              (format nil "best ~D matches for ~S" limit query)))))
+    (test-assert (null (rank "a" items :key (lambda (item) (error "Scored ~S" item)) :limit 0))
+                 "a zero limit skips scoring")))
+
 (defun run-tests ()
   "Run every sito regression test."
   (setf *test-count* 0)
   (tests--scores)
   (tests--positions)
   (tests--ranking)
+  (tests--limits)
   (format t "~&~:D sito tests passed.~%" *test-count*)
   nil)
