@@ -26,6 +26,8 @@
                   ("aaa" "aa-aaa" (3 4 5))
                   ("aaaa" "aaa-aaaa" (4 5 6 7))
                   ("frob" "frob" (0 1 2 3))
+                  ("fRob" "FrOb" (0 1 2 3))
+                  ("frob" "frog" nil)
                   ("sl" "src/world/sidebar.lisp" (10 18))
                   ("" "abc" nil)
                   ("zz" "abc" nil)))

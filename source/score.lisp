@@ -148,6 +148,8 @@ A string longer than *SCORE-LENGTH-LIMIT* reports its first matching characters.
     (cond
       ((or (zerop (length query)) (not (score--subsequence-p query string)))
        nil)
+      ((= (length query) (length string))
+       (loop for index below (length query) collect index))
       ((> (length string) *score-length-limit*)
        (let ((start 0))
          (loop for character across query
