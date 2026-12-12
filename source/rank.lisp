@@ -3,6 +3,7 @@
 ;;;; -- Ranking --
 
 (declaim (ftype (function (string) list) terms))
+
 (defun terms (query)
   "Return QUERY's words, the parts whitespace separates."
   (loop with start = 0
@@ -15,6 +16,7 @@
         do (setf start (1+ end))))
 
 (declaim (ftype (function (list (or string list)) (or null integer)) rank--score))
+
 (defun rank--score (terms fields)
   "Return the sum of each of TERMS' best score over FIELDS, or NIL when one matches none.
 
@@ -32,12 +34,14 @@ FIELDS is a string or a list of strings; a NIL field is skipped."
         (incf total best)))))
 
 (declaim (ftype (function (list list) boolean) rank--better-p))
+
 (defun rank--better-p (left right)
   "Compare (score ordinal item) entries, preferring earlier items on ties."
   (or (> (first left) (first right))
       (and (= (first left) (first right)) (< (second left) (second right)))))
 
 (declaim (ftype (function (vector integer) null) rank--sift-down))
+
 (defun rank--sift-down (heap index)
   "Restore the worst-first heap after replacing the entry at INDEX."
   (loop with count = (length heap)
@@ -54,6 +58,7 @@ FIELDS is a string or a list of strings; a NIL field is skipped."
              (setf index worse))))
 
 (declaim (ftype (function (list list function &key (:limit (integer 1))) list) rank--limited))
+
 (defun rank--limited (terms items key &key limit)
   "Keep at most LIMIT hits. Build a heap only when enough items match."
   (let ((heap (make-array 0 :adjustable t :fill-pointer 0)))
@@ -77,6 +82,7 @@ FIELDS is a string or a list of strings; a NIL field is skipped."
     (map 'list #'third (sort heap #'rank--better-p))))
 
 (declaim (ftype (function (string list &key (:key function) (:limit (or null (integer 0)))) list) rank))
+
 (defun rank (query items &key (key #'identity) limit)
   "Return the ITEMS that QUERY matches, best first, at most LIMIT of them.
 
