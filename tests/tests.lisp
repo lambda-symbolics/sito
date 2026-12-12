@@ -23,6 +23,8 @@
 (defun tests--positions ()
   "Exercise the matched indices."
   (dolist (case '(("fb" "foo-bar" (0 4))
+                  ("aaa" "aa-aaa" (3 4 5))
+                  ("aaaa" "aaa-aaaa" (4 5 6 7))
                   ("frob" "frob" (0 1 2 3))
                   ("sl" "src/world/sidebar.lisp" (10 18))
                   ("" "abc" nil)

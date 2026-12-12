@@ -166,10 +166,10 @@ A string longer than *SCORE-LENGTH-LIMIT* reports its first matching characters.
                     (let ((here (aref (svref ending row) index)))
                       (when (and (/= here *score-floor*)
                                  (or run-p (= here (aref (svref best row) index))))
-                        ;; A match that continues a run is preferred over the
-                        ;; equal score of a later word start.
+                        ;; A forced run can end below the prefix best. Follow
+                        ;; the predecessor of the actual match in that case.
                         (setf run-p (and (plusp row) (plusp index)
-                                         (= (aref (svref best row) index)
+                                         (= here
                                             (+ (aref (svref ending (1- row)) (1- index))
                                                *bonus-consecutive*))))
                         (push index result)
